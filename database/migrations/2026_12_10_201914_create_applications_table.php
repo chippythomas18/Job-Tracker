@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('job_url', 2048)->nullable();
             $table->string('status', 20)->default('saved');
             $table->text('notes')->nullable();
+            $table->date('applied_at')->nullable();
             $table->timestamps();
             $table->softDeletes();
 
