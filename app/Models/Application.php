@@ -8,7 +8,7 @@ use App\Enums\ApplicationStatus;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(['company', 'position', 'location','job_url', 'status', 'notes'])]
+#[Fillable(['company', 'position', 'location','job_url', 'status', 'notes','applied_at'])]
 class Application extends Model
 {
      use SoftDeletes;
