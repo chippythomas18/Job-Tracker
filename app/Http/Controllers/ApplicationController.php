@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\ApplicationStatus;
 use App\Models\Application;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -12,10 +12,9 @@ class ApplicationController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $user = User::first();
-        return $user->applications()->latest()->get();
+        return $request->user()->applications()->latest()->get();
     }
 
     /**
@@ -26,14 +25,14 @@ class ApplicationController extends Controller
         $validated = $request->validate([
             'company' => ['required', 'max:255'],
             'position' => ['required'],
-            'location'   => ['nullable', 'string', 'max:255'],
-            'job_url'    => ['nullable', 'url', 'max:2048'],
-            'status'     => ['sometimes', Rule::enum(ApplicationStatus::class)],
+            'location' => ['nullable', 'string', 'max:255'],
+            'job_url' => ['nullable', 'url', 'max:2048'],
+            'status' => ['sometimes', Rule::enum(ApplicationStatus::class)],
             'applied_at' => ['nullable', 'date'],
-            'notes'      => ['nullable', 'string'],
+            'notes' => ['nullable', 'string'],
         ]);
-        $user = User::first();
-        $application = $user->applications()->create($validated);
+        $application = $request->user()->applications()->create($validated);
+
         return response()->json($application, 201);
     }
 
